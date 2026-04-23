@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Drop Down Navigation Bar</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap");
+
+      :root {
+        /* ## Colors */
+
+        /* ### Neutral */
+
+        --Gray-50: hsl(0, 0%, 98%);
+        --Gray-500: hsl(0, 0%, 41%);
+        --Gray-950: hsl(0, 0%, 8%);
+      }
+
+      body {
+        font-family: "Epilogue", sans-serif;
+        background-color: var(--Gray-50);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen max-w-[450px] w-full m-auto md:max-w-[1440px] md:w-full md:m-auto md:px-10"
+  >
+    <nav class="ps-3 pe-3 pt-5 md:pt-7 md:ps-7 md:pe-0">
+      <div class="flex items-center justify-between">
+        <div class="md:flex md:gap-20">
+          <img src="/details/images/logo.svg" alt="" class="md:max-w-25" />
+          <div class="hidden md:flex md:items-center md:gap-10">
+            <div class="flex items-center gap-2 relative" id="features">
+              <p
+                class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+              >
+                Features
+              </p>
+              <img src="/details/images/icon-arrow-down.svg" alt="" id="arow" />
+
+              <!-- =============== Features Dropdown===================== -->
+
+              <div
+                class="absolute top-8 left-[-50px] bg-white rounded-lg shadow-lg pt-4 ps-5 pb-3 flex flex-col gap-3 w-35 opacity-0 scale-y-0 transition-all duration-500 ease-in-out origin-top duration-1500"
+                id="featuresDropdown"
+              >
+                <div class="flex items-center gap-3">
+                  <img src="/details/images/icon-todo.svg" alt="" />
+                  <p
+                    class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                  >
+                    To do list
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img src="/details/images/icon-calendar.svg" alt="" />
+                  <p
+                    class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                  >
+                    Calendar
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img src="/details/images/icon-reminders.svg" alt="" />
+                  <p
+                    class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                  >
+                    Reminders
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <img src="/details/images/icon-planning.svg" alt="" />
+                  <p
+                    class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                  >
+                    Planning
+                  </p>
+                </div>
+              </div>
+
+              <!-- ============================================== -->
+            </div>
+
+            <div class="flex items-center gap-2 relative" id="company">
+              <p
+                class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+              >
+                Company
+              </p>
+              <img
+                src="/details/images/icon-arrow-down.svg"
+                alt=""
+                id="arrow"
+              />
+
+              <!-- =============== Company Dropdown===================== -->
+
+              <div
+                class="absolute top-8 left-[-20px] bg-white rounded-lg shadow-lg p-5 flex flex-col gap-4 w-30 opacity-0 scale-y-0 transition-all duration-500 ease-in-out origin-top duration-1500"
+                id="companyDropdown"
+              >
+                <p
+                  class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                >
+                  History
+                </p>
+                <p
+                  class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                >
+                  Our Team
+                </p>
+                <p
+                  class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+                >
+                  Blog
+                </p>
+              </div>
+
+              <!-- ============================================== -->
+            </div>
+            <p
+              class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+            >
+              Careers
+            </p>
+            <p
+              class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+            >
+              About
+            </p>
+          </div>
+        </div>
+        <div class="md:flex items-center gap-5 hidden">
+          <p
+            class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+          >
+            Login
+          </p>
+          <button
+            class="text-[var(--Gray-500)] py-1 px-4 rounded-[10px] text-[16px] font-medium border border-[var(--Gray-500)] cursor-pointer hover:text-[var(--Gray-950)] hover:border-2 hover:border-[var(--Gray-950)] hover:text-[15px]"
+          >
+            Register
+          </button>
+        </div>
+        <div
+          id="hamburger"
+          class="flex flex-col gap-1.5 cursor-pointer md:hidden z-5"
+        >
+          <div id="bar" class="h-0.75 w-8 bg-[var(--Gray-950)]"></div>
+          <div id="bar" class="h-0.75 w-8 bg-[var(--Gray-950)]"></div>
+          <div id="bar" class="h-0.75 w-8 bg-[var(--Gray-950)]"></div>
+        </div>
+      </div>
+
+      <!-- ============ Menu Dropdown ================= -->
+
+      <div
+        id="mobileMenu"
+        class="absolute md:hidden flex flex-col gap-5 z-3 bg-white w-65 h-full top-0 pt-30 ps-7 right-0 hidden"
+      >
+        <div class="flex flex-col items-start gap-3" id="featuresMobile">
+          <div class="flex items-center gap-5">
+            <p
+              class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+            >
+              Features
+            </p>
+            <img
+              src="/details/images/icon-arrow-down.svg"
+              alt=""
+              id="arowMobile"
+            />
+          </div>
+
+          <!-- =============== Features Dropdown===================== -->
+
+          <div
+            class="ps-7 flex flex-col gap-2 hidden"
+            id="featuresDropdownMobile"
+          >
+            <div class="flex items-center gap-3">
+              <img src="/details/images/icon-todo.svg" alt="" />
+              <p
+                class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+              >
+                To do list
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="/details/images/icon-calendar.svg" alt="" />
+              <p
+                class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+              >
+                Calendar
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="/details/images/icon-reminders.svg" alt="" />
+              <p
+                class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+              >
+                Reminders
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="/details/images/icon-planning.svg" alt="" />
+              <p
+                class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+              >
+                Planning
+              </p>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+        </div>
+        <div class="flex flex-col items-start gap-3" id="companyMobile">
+          <div class="flex items-center gap-5">
+            <p
+              class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+            >
+              Company
+            </p>
+            <img
+              src="/details/images/icon-arrow-down.svg"
+              alt=""
+              id="arrowMobile"
+            />
+          </div>
+
+          <!-- =============== Company Dropdown===================== -->
+
+          <div
+            class="ps-7 flex flex-col gap-2 hidden"
+            id="companyDropdownMobile"
+          >
+            <p
+              class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+            >
+              History
+            </p>
+            <p
+              class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+            >
+              Our Team
+            </p>
+            <p
+              class="font-medium text-[14px] text-[var(--Gray-500)] hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[15px]"
+            >
+              Blog
+            </p>
+          </div>
+
+          <!-- ============================================== -->
+        </div>
+        <p
+          class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+        >
+          Careers
+        </p>
+        <p
+          class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+        >
+          About
+        </p>
+        <div class="flex flex-col items-center gap-3">
+          <p
+            class="text-[var(--Gray-500)] text-[16px] font-medium hover:text-[var(--Gray-950)] hover:cursor-pointer hover:underline hover:text-[17px]"
+          >
+            Login
+          </p>
+          <button
+            class="text-[var(--Gray-500)] py-2 px-15 rounded-[10px] text-[16px] font-medium border border-2 border-[var(--Gray-500)] cursor-pointer hover:text-[var(--Gray-950)] hover:border-2 hover:border-[var(--Gray-950)] hover:text-[15px]"
+          >
+            Register
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ======================= -->
+
+    <!-- ========================= -->
+
+    <div class="md:flex md:pt-20 md:ps-30 md:pe-15">
+      <div class="md:pt-15">
+        <header class="mt-10">
+          <img
+            src="/details/images/image-hero-mobile.png"
+            alt=""
+            class="md:hidden w-full"
+          />
+        </header>
+
+        <!-- ====================== -->
+
+        <section
+          class="mt-10 text-center md:text-start md:flex md:flex-col md:items-start md:gap-5"
+        >
+          <h1
+            class="font-bold text-[33px] text-[var(--Gray-950)] md:text-[65px] md:pe-80 md:leading-16"
+          >
+            Make remote work
+          </h1>
+          <p
+            class="font-medium text-[15px] text-[var(--Gray-500)] ps-5 pe-5 mt-1 mb-4 md:ps-0 md:pe-70 md:text-[18px]"
+          >
+            Get your team in sync, no matter your location. Streamline
+            processes, create team rituals, and watch productivity soar.
+          </p>
+          <button
+            class="bg-[var(--Gray-950)] text-[var(--Gray-50)] py-2.5 px-5 rounded-[12px] text-[15px] font-medium cursor-pointer border-2 border-[var(--Gray-950)] hover:text-[var(--Gray-950)] hover:border-2 hover:border-[var(--Gray-950)] hover:text-[15px] hover:bg-transparent hover:font-bold"
+          >
+            Learn more
+          </button>
+        </section>
+
+        <!-- ======================= -->
+
+        <footer
+          class="mt-10 mb-20 flex items-center gap-8 ps-4 md:mt-15 md:gap-15"
+        >
+          <img
+            src="/details/images/client-databiz.svg"
+            alt=""
+            class="w-20 cursor-pointer md:w-22"
+          />
+          <img
+            src="/details/images/client-audiophile.svg"
+            alt=""
+            class="w-12 cursor-pointer md:w-14"
+          />
+          <img
+            src="/details/images/client-meet.svg"
+            alt=""
+            class="w-15 cursor-pointer md:w-19"
+          />
+          <img
+            src="/details/images/client-maker.svg"
+            alt=""
+            class="w-15 cursor-pointer md:w-19"
+          />
+        </footer>
+      </div>
+      <img
+        src="/details/images/image-hero-desktop.png"
+        alt=""
+        class="hidden md:block md:max-w-130 md:h-140"
+      />
+    </div>
+
+    <!-- ================================ -->
+    <script src="/main.js"></script>
+  </body>
+</html>
