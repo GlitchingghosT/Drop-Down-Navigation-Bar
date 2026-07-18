@@ -3,7 +3,7 @@
 A responsive landing-page navigation exercise with desktop dropdown menus and a mobile sidebar, implemented from a Frontend Mentor challenge.
 
 - **Live demo:** https://drop-down-navigation-bar-sable.vercel.app
-- **Source:** https://github.com/GlitchingghosT/Drop-Down-Navigation-Bar
+- **Source:** https://github.com/GlitchingghosT/responsive-dropdown-navigation
 
 ## Features
 
